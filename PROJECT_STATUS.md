@@ -1,8 +1,18 @@
 # Project status
 
-**Last updated:** 5 November 2026  
+**Last updated:** 22 November 2026  
 **Repository:** `Inforce855/Local-AI-Linux-Lab`  
 **Scope:** Public, reproducible notes for local AI tools on Linux.
+
+## 22 NOVEMBER 2026 — ChatGPT Exporter local.8 source archived
+
+**COMPLETED (verified):** Archived the exact user-supplied `2.38.0-local.8` Tampermonkey userscript as [`local.8.user.js`](fixes/chatgpt-exporter/ChatGPT-Exporter-Continuity-Shared-Images-local.8.user.js), preserving local.5 and all existing work. The uploaded 563,065-byte text was valid JavaScript; `node --check` passed on an identical `.js` copy; GitHub object SHA and original SHA-256 were checked. No runtime changes, installer updates or upstream code merges.
+
+**OBSERVED (user reported):** The customised exporter is in use for conversation/project handovers, including on 22 November 2026.
+
+**REMAINING / UNKNOWN:** The latest image-download safeguards and all bulk/export-format combinations have not been re-tested in the user's browser. Upstream v2.39.0 has not been merged. Preserve the working installation; only consider targeted changes if a regression is established.
+
+**NEXT ACTION:** No installation change. Refer to [the exporter record](fixes/chatgpt-exporter-disappearing-button.md) and the newly archived local.8 source for any future comparison.
 
 ## 5 NOVEMBER 2026 — Bionic/REA long investigation and model comparison
 
