@@ -1,0 +1,71 @@
+# Reference configuration reconstructed from the successful 2 December 2026 test.
+# Supply local secrets; never commit secrets.yaml.
+esphome:
+  name: lilygo-epaper
+  friendly_name: LilyGo E-Paper
+
+esp32:
+  board: esp32dev
+  flash_size: 16MB
+  flash_mode: dio
+  toolchain: esp-idf
+  framework:
+    type: arduino
+
+psram:
+  mode: quad
+  speed: 40MHz
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret lilygo_epaper__encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  on_connect:
+    - component.update: dashboard_png
+
+external_components:
+  - source: github://sujal/esphome-lilygo-t5-47@main
+    components:
+      - lilygo_t5_47_display
+
+http_request:
+  verify_ssl: false
+  timeout: 20s
+
+image:
+  - platform: online_image
+    url: !secret eink_dashboard_image_url
+    id: dashboard_png
+    format: PNG
+    type: GRAYSCALE
+    resize: 960x540
+    update_interval: 60s
+    on_download_finished:
+      - component.update: epaper_display
+
+display:
+  - platform: lilygo_t5_47_display
+    id: epaper_display
+    landscape: true
+    clear: true
+    temperature: 25
+    update_interval: never
+    rotation: 0
+    lambda: |-
+      for (int y = 0; y < id(dashboard_png).get_height(); y++) {
+        for (int x = 0; x < id(dashboard_png).get_width(); x++) {
+          auto pixel = id(dashboard_png).get_pixel(x, y);
+          uint8_t grey = 255 - pixel.r;
+          it.draw_pixel_at(x, y, Color(grey, grey, grey));
+        }
+      }
