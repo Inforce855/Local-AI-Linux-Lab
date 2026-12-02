@@ -22,6 +22,7 @@ Initial work is based on **Nobara Linux + AMD Strix Halo (Ryzen AI Max+ 395, 128
 | Four-model basic REA comparison | [Benchmark results](benchmarks/rea-model-comparison.md) |
 | Reuse the bounded standalone test | [Benchmark prompt template](benchmarks/standalone-rea-baseline-prompt.md) |
 | Hardware/ROCm observations | [AMD Strix Halo notes](hardware/amd-strix-halo.md) |
+| Home Assistant network-image displays (LilyGo proof of concept) | [HA Display findings and firmware](ha-display/PROJECT_STATUS.md) |
 | Add verified results | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## Why this exists
