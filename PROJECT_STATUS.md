@@ -1,8 +1,16 @@
 # Project status
 
-**Last updated:** 22 November 2026  
+**Last updated:** 2 December 2026  
 **Repository:** `Inforce855/Local-AI-Linux-Lab`  
 **Scope:** Public, reproducible notes for local AI tools on Linux.
+
+## 2 DECEMBER 2026 — HA network-image display proof of concept
+
+**COMPLETED (observed):** Original LilyGo T5 4.7-inch E-Paper displays a server-rendered Home Assistant PNG over Wi-Fi with correct black-on-white grayscale. User confirmed dashboard changes appear automatically without firmware recompilation or upload. Sanitised reference YAML and editor findings are archived in [ha-display](ha-display/PROJECT_STATUS.md).
+
+**REMAINING:** Clock synchronisation, multiple pages/buttons, power management and a better graphical designer. Other display models remain untested. Longer-term goal: locally controlled replacement for Google Home displays and speakers, including voice/audio; no implementation yet.
+
+**NEXT ACTION:** Preserve the working baseline; review the rendering API before any designer development. See the [HA Display status](ha-display/PROJECT_STATUS.md).
 
 ## 22 NOVEMBER 2026 — ChatGPT Exporter local.8 source archived
 
